@@ -1,213 +1,182 @@
 import Image from "next/image";
-import Navbar from "./components/Navbar";
+import Link from "next/link";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-black text-white">
 
-      <Navbar />
-
-
       {/* HERO */}
-      <section className="text-center py-24 px-6">
+      <section className="relative text-center py-24 px-6 overflow-hidden">
 
-        <Image
-          src="/Lixium-logo.png"
-          alt="Lixium Logo"
-          width={220}
-          height={220}
-          className="mx-auto drop-shadow-[0_0_30px_rgba(34,197,94,0.9)]"
-        />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/40 via-black to-black" />
 
+        <div className="relative z-10">
 
-        <h1 className="text-6xl font-bold mt-8">
-          Lixium{" "}
-          <span className="text-green-500">
-            Prison
-          </span>
-        </h1>
+          <Image
+            src="/Lixium-logo.png"
+            alt="Lixium Logo"
+            width={230}
+            height={230}
+            className="mx-auto drop-shadow-[0_0_40px_rgba(34,197,94,1)]"
+          />
 
-
-        <p className="text-gray-400 text-xl mt-6 max-w-3xl mx-auto">
-          Start som fange og arbejd dig op gennem minerne.
-          Kæmp om toppen, deltag i events og bliv en del af Lixium community.
-        </p>
-
-
-        <div className="mt-8">
-
-          <p className="text-green-400 text-2xl font-bold">
-            🟢 Server Online
-          </p>
-
-          <p className="mt-3">
-            IP:
-            <span className="text-green-500 font-bold">
-              {" "}Lixium.superawesome.dk
+          <h1 className="text-7xl font-bold mt-8">
+            Lixium{" "}
+            <span className="text-green-500">
+              Prison
             </span>
+          </h1>
+
+
+          <p className="text-gray-400 text-xl mt-6 max-w-3xl mx-auto">
+            Start som fange og arbejd dig op gennem minerne.
+            Bliv den stærkeste spiller på Lixium.
           </p>
 
-        </div>
+
+          <div className="mt-8 bg-zinc-900 border border-green-800 rounded-2xl p-6 max-w-md mx-auto shadow-[0_0_30px_rgba(34,197,94,0.25)]">
+
+            <p className="text-green-400 text-2xl font-bold">
+              🟢 Server Online
+            </p>
+
+            <p className="mt-3 text-gray-300">
+              👥 0 Spillere Online
+            </p>
+
+            <p className="mt-3">
+              IP:
+              <span className="text-green-500 font-bold ml-2">
+                Lixium.superawesome.dk
+              </span>
+            </p>
+
+          </div>
 
 
-        <div className="flex justify-center gap-5 mt-10">
-
-          <a
-            href="https://discord.gg/EDJgv3Qbe"
-            className="bg-green-600 hover:bg-green-700 px-8 py-3 rounded-xl font-bold"
-          >
-            Discord
-          </a>
+          <div className="flex justify-center gap-5 mt-10 flex-wrap">
 
 
-          <a
-            href="https://www.superawesome.dk/servers/lixium"
-            className="border border-green-600 hover:bg-green-900 px-8 py-3 rounded-xl"
-          >
-            Butik
-          </a>
+            <a
+              href="https://discord.gg/EDJgv3Qbe"
+              className="bg-green-600 hover:bg-green-700 px-8 py-3 rounded-xl font-bold shadow-[0_0_20px_rgba(34,197,94,0.5)]"
+            >
+              Discord
+            </a>
+
+
+            <Link
+              href="/forum"
+              className="border border-green-600 hover:bg-green-900 px-8 py-3 rounded-xl font-bold"
+            >
+              Forum
+            </Link>
+
+
+            <a
+              href="https://www.superawesome.dk/servers/lixium"
+              className="border border-green-600 hover:bg-green-900 px-8 py-3 rounded-xl font-bold"
+            >
+              Butik
+            </a>
+
+
+          </div>
 
         </div>
 
       </section>
 
-
-
-
+      
 
       {/* FEATURES */}
 
-      <section className="px-10 py-20">
+      <section className="px-8 py-20">
 
-        <h2 className="text-4xl font-bold text-center">
-          Hvad tilbyder{" "}
+        <h2 className="text-5xl font-bold text-center">
+
+          Hvorfor{" "}
           <span className="text-green-500">
             Lixium?
           </span>
+
         </h2>
 
 
-        <p className="text-gray-400 text-center mt-4">
-          En unik Prison oplevelse med masser af muligheder.
-        </p>
+        <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto mt-14">
 
 
+          {[
+            [
+              "⛏️ Minesystem",
+              "Arbejd dig gennem minerne og stig i rank."
+            ],
+            [
+              "👮 Prison System",
+              "Vagter, fanger og et ægte prison-univers."
+            ],
+            [
+              "🏆 Events",
+              "Deltag i konkurrencer og bliv den bedste."
+            ],
+            [
+              "💰 Økonomi",
+              "Handel, penge og progression."
+            ],
 
-        <div className="grid md:grid-cols-2 gap-8 mt-12">
+          ].map((item,index)=>(
+
+            <div
+              key={index}
+              className="bg-zinc-900 border border-green-900 rounded-2xl p-8 hover:border-green-500 transition shadow-[0_0_20px_rgba(34,197,94,0.15)]"
+            >
+
+              <h3 className="text-3xl font-bold text-green-400">
+                {item[0]}
+              </h3>
+
+              <p className="text-gray-400 mt-4 text-lg">
+                {item[1]}
+              </p>
 
 
-
-          <div className="bg-zinc-900 border border-green-900 rounded-xl p-8">
-
-            <div className="h-48 bg-black rounded-xl flex items-center justify-center mb-6 text-gray-500">
-              Mine billede
             </div>
 
-
-            <h3 className="text-2xl font-bold text-green-400">
-              ⛏️ Avanceret Minesystem
-            </h3>
-
-
-            <p className="text-gray-400 mt-4">
-              Begynd som ny fange og grav dig gennem minerne.
-              Jo mere du miner, jo længere kommer du.
-            </p>
-
-
-          </div>
-
-
-
-
-          <div className="bg-zinc-900 border border-green-900 rounded-xl p-8">
-
-            <div className="h-48 bg-black rounded-xl flex items-center justify-center mb-6 text-gray-500">
-              Bande billede
-            </div>
-
-
-            <h3 className="text-2xl font-bold text-green-400">
-              👥 Bander
-            </h3>
-
-
-            <p className="text-gray-400 mt-4">
-              Opret eller bliv medlem af en bande.
-              Samarbejd og konkurrér mod andre.
-            </p>
-
-
-          </div>
-
-
-
-
-          <div className="bg-zinc-900 border border-green-900 rounded-xl p-8">
-
-            <div className="h-48 bg-black rounded-xl flex items-center justify-center mb-6 text-gray-500">
-              Vagt billede
-            </div>
-
-
-            <h3 className="text-2xl font-bold text-green-400">
-              👮 Vagter & Prison System
-            </h3>
-
-
-            <p className="text-gray-400 mt-4">
-              Et ægte Prison-univers hvor vagter holder orden.
-            </p>
-
-
-          </div>
-
-
-
-
-          <div className="bg-zinc-900 border border-green-900 rounded-xl p-8">
-
-            <div className="h-48 bg-black rounded-xl flex items-center justify-center mb-6 text-gray-500">
-              Event billede
-            </div>
-
-
-            <h3 className="text-2xl font-bold text-green-400">
-              🏆 Konkurrencer & Events
-            </h3>
-
-
-            <p className="text-gray-400 mt-4">
-              Deltag i events og kæmp om at blive den bedste.
-            </p>
-
-
-          </div>
+          ))}
 
 
         </div>
 
       </section>
-
-
 
 
 
       {/* COMMUNITY */}
 
-      <section className="text-center px-10 py-20">
+      <section className="text-center py-20 px-6 bg-zinc-950">
 
-        <h2 className="text-4xl font-bold">
+
+        <h2 className="text-5xl font-bold">
+
           🌐 Lixium{" "}
           <span className="text-green-500">
             Community
           </span>
+
         </h2>
 
 
-        <p className="text-gray-400 mt-5">
-          Discord, events, nyheder og et fællesskab bygget omkring serveren.
+        <p className="text-gray-400 mt-5 text-lg">
+          Discord, forum, events og et fællesskab bygget omkring serveren.
         </p>
+
+
+        <Link
+          href="/forum"
+          className="inline-block mt-8 bg-green-600 hover:bg-green-700 px-10 py-4 rounded-xl font-bold"
+        >
+          Gå til Forum
+        </Link>
 
 
       </section>
