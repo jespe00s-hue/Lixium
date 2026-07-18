@@ -1,34 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between px-8 py-4 bg-black border-b border-green-900">
+    <header className="absolute top-0 left-0 w-full z-50">
 
-      <Link href="/" className="flex items-center gap-3">
-
-        <Image
-          src="/Lixium-logo.png"
-          alt="Lixium Logo"
-          width={60}
-          height={60}
-          className="drop-shadow-[0_0_20px_rgba(34,197,94,0.8)]"
-        />
-
-        <h1 className="text-2xl font-bold text-green-500">
-          Lixium Prison
-        </h1>
-
-      </Link>
-
-
-
-      <nav className="flex gap-8 text-gray-300">
+      <nav className="flex justify-center items-center gap-10 py-8 text-gray-300">
 
 
         <Link
           href="/"
-          className="hover:text-green-500 transition"
+          className="hover:text-green-400 transition font-semibold"
         >
           Forside
         </Link>
@@ -36,7 +17,7 @@ export default function Navbar() {
 
         <Link
           href="/regler"
-          className="hover:text-green-500 transition"
+          className="hover:text-green-400 transition font-semibold"
         >
           Regler
         </Link>
@@ -44,7 +25,7 @@ export default function Navbar() {
 
         <Link
           href="/forum"
-          className="hover:text-green-500 transition"
+          className="hover:text-green-400 transition font-semibold"
         >
           Forum
         </Link>
@@ -52,7 +33,7 @@ export default function Navbar() {
 
         <Link
           href="/banliste"
-          className="hover:text-green-500 transition"
+          className="hover:text-green-400 transition font-semibold"
         >
           Banliste
         </Link>
@@ -62,14 +43,13 @@ export default function Navbar() {
           href="https://www.superawesome.dk/servers/lixium"
           target="_blank"
           rel="noopener noreferrer"
-          className="hover:text-green-500 transition"
+          className="hover:text-green-400 transition font-semibold"
         >
           Butik
         </a>
 
 
       </nav>
-
 
     </header>
   );
